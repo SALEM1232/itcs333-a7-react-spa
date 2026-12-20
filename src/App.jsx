@@ -36,8 +36,9 @@ export default function App() {
         body: JSON.stringify({ name }),
       });
       if (res.ok) {
-        await loadItems();
-      }
+  const created = await res.json();
+  setItems((prev) => [...prev, created]);
+}
     } catch (err) {
       setError('Something went wrong');
     }
